@@ -1,0 +1,5 @@
+invoice_no,buyer_name,tin,brn_nric,address,state,phone,msic_code,subtotal,sst_rate,sst_amount,total_amount
+INV-2026-001,Ahmad Tech Solutions Sdn Bhd,C25849102030,202101012345,Level 10 Menara Maybank KL,Kuala Lumpur,+60123456789,62010,1000.00,8,80.00,1080.00
+INV-2026-002,Siti Nurhaliza Enterprise,IG12345678901,880512145678,No 45 Jalan Sultan Ismail,Kuala Lumpur,+60198765432,56101,250.00,0,0.00,250.00
+INV-2026-003,General Public Buyer,EI00000000010,N/A,Walk-in Store Branch 3,Selangor,+60355551234,47111,150.50,8,12.04,162.54
+INV-2026-004,Malaysian Agri Farm Enterprise,C10987654321,201902045678,Lot 12 Paddy Fields,Kedah,+60174443322,01111,5000.00,0,0.00,5000.00

@@ -1,0 +1,202 @@
+{
+  "total_rows": 8,
+  "valid_count": 4,
+  "error_count": 4,
+  "readiness_score": 50.0,
+  "rows": [
+    {
+      "row_number": 1,
+      "invoice_no": "INV-2026-001",
+      "is_valid": true,
+      "errors": [],
+      "normalized_fields": {
+        "invoice_no": "INV-2026-001",
+        "buyer_name": "Ahmad Tech Solutions Sdn Bhd",
+        "tin": "C25849102030",
+        "brn_nric": "202101012345",
+        "address": "Level 10 Menara Maybank KL",
+        "state": "Kuala Lumpur",
+        "phone": "+60123456789",
+        "msic_code": "62010",
+        "subtotal": "1000.00",
+        "sst_rate": "8",
+        "sst_amount": "80.00",
+        "total_amount": "1080.00"
+      }
+    },
+    {
+      "row_number": 2,
+      "invoice_no": "INV-2026-002",
+      "is_valid": true,
+      "errors": [],
+      "normalized_fields": {
+        "invoice_no": "INV-2026-002",
+        "buyer_name": "Siti Nurhaliza Enterprise",
+        "tin": "IG12345678901",
+        "brn_nric": "880512145678",
+        "address": "No 45 Jalan Sultan Ismail",
+        "state": "Kuala Lumpur",
+        "phone": "+60198765432",
+        "msic_code": "56101",
+        "subtotal": "250.00",
+        "sst_rate": "0",
+        "sst_amount": "0.00",
+        "total_amount": "250.00"
+      }
+    },
+    {
+      "row_number": 3,
+      "invoice_no": "INV-2026-003",
+      "is_valid": true,
+      "errors": [],
+      "normalized_fields": {
+        "invoice_no": "INV-2026-003",
+        "buyer_name": "General Public Buyer",
+        "tin": "EI00000000010",
+        "brn_nric": "N/A",
+        "address": "Walk-in Store Branch 3",
+        "state": "Selangor",
+        "phone": "+60355551234",
+        "msic_code": "47111",
+        "subtotal": "150.50",
+        "sst_rate": "8",
+        "sst_amount": "12.04",
+        "total_amount": "162.54"
+      }
+    },
+    {
+      "row_number": 4,
+      "invoice_no": "INV-2026-004",
+      "is_valid": true,
+      "errors": [],
+      "normalized_fields": {
+        "invoice_no": "INV-2026-004",
+        "buyer_name": "Malaysian Agri Farm Enterprise",
+        "tin": "C10987654321",
+        "brn_nric": "201902045678",
+        "address": "Lot 12 Paddy Fields",
+        "state": "Kedah",
+        "phone": "+60174443322",
+        "msic_code": "01111",
+        "subtotal": "5000.00",
+        "sst_rate": "0",
+        "sst_amount": "0.00",
+        "total_amount": "5000.00"
+      }
+    },
+    {
+      "row_number": 5,
+      "invoice_no": "INV-2026-005",
+      "is_valid": false,
+      "errors": [
+        {
+          "column": "tin",
+          "message": "Invalid LHDN TIN format 'INVALID_TIN_999'. Must be IG/C/CS... with 10-12 digits or EI00000000010-40.",
+          "fix_hint": "Check buyer TIN prefix (IG/C/CS...) or fallback EI00000000010."
+        }
+      ],
+      "normalized_fields": {
+        "invoice_no": "INV-2026-005",
+        "buyer_name": "Broken TIN Enterprise",
+        "tin": "INVALID_TIN_999",
+        "brn_nric": "202203099999",
+        "address": "No 12 Jalan Ipoh",
+        "state": "Kuala Lumpur",
+        "phone": "+60111234567",
+        "msic_code": "46900",
+        "subtotal": "500.00",
+        "sst_rate": "8",
+        "sst_amount": "40.00",
+        "total_amount": "540.00"
+      }
+    },
+    {
+      "row_number": 6,
+      "invoice_no": "INV-2026-006",
+      "is_valid": false,
+      "errors": [
+        {
+          "column": "msic_code",
+          "message": "MSIC code '99999' is not present in official LHDN lookup table.",
+          "fix_hint": "Provide a valid 5-digit LHDN MSIC activity code."
+        }
+      ],
+      "normalized_fields": {
+        "invoice_no": "INV-2026-006",
+        "buyer_name": "Unknown Business Corp",
+        "tin": "C98765432100",
+        "brn_nric": "202001098765",
+        "address": "Suite 4 Lorong Chulan",
+        "state": "Kuala Lumpur",
+        "phone": "+60129998877",
+        "msic_code": "99999",
+        "subtotal": "1200.00",
+        "sst_rate": "8",
+        "sst_amount": "96.00",
+        "total_amount": "1296.00"
+      }
+    },
+    {
+      "row_number": 7,
+      "invoice_no": "INV-2026-007",
+      "is_valid": false,
+      "errors": [
+        {
+          "column": "address",
+          "message": "Mandatory buyer field 'address' is missing or blank.",
+          "fix_hint": "Provide a valid value for address."
+        },
+        {
+          "column": "state",
+          "message": "Mandatory buyer field 'state' is missing or blank.",
+          "fix_hint": "Provide a valid value for state."
+        }
+      ],
+      "normalized_fields": {
+        "invoice_no": "INV-2026-007",
+        "buyer_name": "Incomplete Buyer Enterprise",
+        "tin": "C11223344556",
+        "brn_nric": "201803011223",
+        "address": "",
+        "state": "",
+        "phone": "+60133334444",
+        "msic_code": "70200",
+        "subtotal": "800.00",
+        "sst_rate": "8",
+        "sst_amount": "64.00",
+        "total_amount": "864.00"
+      }
+    },
+    {
+      "row_number": 8,
+      "invoice_no": "INV-2026-008",
+      "is_valid": false,
+      "errors": [
+        {
+          "column": "total_amount",
+          "message": "Total mismatch: subtotal (1000.00) + sst_amount (50.00) = 1050.00, but total_amount is 1080.00.",
+          "fix_hint": "Recalculate total_amount = subtotal + sst_amount."
+        },
+        {
+          "column": "sst_amount",
+          "message": "SST math mismatch: expected 80.00 for rate 8%, but found 50.00.",
+          "fix_hint": "Update sst_amount to 80.00."
+        }
+      ],
+      "normalized_fields": {
+        "invoice_no": "INV-2026-008",
+        "buyer_name": "Math Error Trading",
+        "tin": "C55667788990",
+        "brn_nric": "201701044556",
+        "address": "No 88 Jalan Ampang",
+        "state": "Kuala Lumpur",
+        "phone": "+60167778888",
+        "msic_code": "43210",
+        "subtotal": "1000.00",
+        "sst_rate": "8",
+        "sst_amount": "50.00",
+        "total_amount": "1080.00"
+      }
+    }
+  ]
+}
