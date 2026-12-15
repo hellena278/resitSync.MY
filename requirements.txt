@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+pillow
+google-genai
+supabase
+pytest
+httpx
