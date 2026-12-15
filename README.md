@@ -1,7 +1,6 @@
 # ResitSync.MY
 [![ResitSync CI](https://github.com/hellena278/resitSync.MY/actions/workflows/ci.yml/badge.svg)](https://github.com/hellena278/resitSync.MY/actions/workflows/ci.yml)
 
-
 **Pre-flight LHDN e-Invoice validator and AI-assisted bank receipt reconciler for Malaysian SMEs..**
 
 ## Why? -> Solved Problem & Saved Time
