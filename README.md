@@ -1,5 +1,5 @@
 # ResitSync.MY
-
+[![ResitSync CI](https://github.com/hellena278/resitSync.MY/actions/workflows/ci.yml/badge.svg)](https://github.com/hellena278/resitSync.MY/actions/workflows/ci.yml)
 
 
 **Stop LHDN e-Invoice rejections and eliminate manual WhatsApp bank receipt checking for Malaysian SMEs.**
