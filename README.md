@@ -57,7 +57,7 @@ flowchart LR
 
 ```bash
 # 1. Download the project and install Python packages
-git clone https://github.com
+git clone https://github.com/hellena278/resitSync.MY.git
 cd resitSync.MY
 pip install -r requirements.txt
 
