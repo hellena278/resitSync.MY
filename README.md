@@ -12,6 +12,22 @@ Malaysian businesses lose hours fixing rejected LHDN e-Invoices and matching Wha
 * **Catching Short Payments:** Holds mismatched or blurry receipts in a **Needs Review** queue while keeping the invoice `UNPAID` until a manager approves.
 * **Blocking Duplicate Receipts:** Blocks exact duplicate files (`SHA-256`) and repeated reference numbers immediately (`HTTP 409`).
 
+## Status
+
+Demo-grade, with synthetic data only. Actively improving.
+
+| Area | Status |
+| :--- | :--- |
+| CSV validation and quarantine | Done |
+| Receipt extraction and matching | Done (demo) |
+| Conditional settlement and DB guards | In progress |
+| Atomic settlement and audit log | Planned |
+| Login and row-level security | Planned |
+| Accuracy benchmark & MyInvois sandbox | Planned |
+
+See [ROADMAP.md](ROADMAP.md) for the full upgrade plan.
+
+
 ## Demo
 **Sample Test Run (`10-row invoice file` + `bank receipt screenshots`) -> Result:**
 * **Invoice Pre-Check:** `7` valid invoices saved as `UNPAID`; `3` broken rows caught and quarantined with fix hints (`70%` validation pass rate).
