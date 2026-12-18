@@ -10,8 +10,9 @@ def process_reconciliation(
     image_url: Optional[str] = None,
 ) -> Tuple[str, Optional[Dict[str, Any]], str]:
     """
-    Receipt reconciliation prototype. Uses Supabase when a client is provided,
-    or the in-memory database for offline tests.
+    Production Reconciliation Engine:
+    Automatically routes to live Supabase PostgreSQL when a Supabase Client is passed,
+    or falls back to InMemoryDatabase for fast offline Pytest execution.
     """
     data = extraction.data
     file_hash = extraction.file_hash
