@@ -12,9 +12,9 @@ from backend.app.reconciler import process_reconciliation
 from backend.app.validator import validate_invoice_csv
 
 app = FastAPI(
-    title="ResitSync MY — Prototype API",
+    title="ResitSync MY — Reconciliation Engine API",
     version="1.0.0",
-    description="Prototype API for invoice CSV checks, receipt extraction and payment matching.",
+    description="Backend API linking LHDN CSV Validation and AI Receipt Extraction with Automated Ledger Settlement.",
 )
 
 app.add_middleware(
@@ -38,7 +38,7 @@ def active_db():
 def root():
     db = active_db()
     mode = "supabase_live" if hasattr(db, "table") else "in_memory_fallback"
-    return {"status": "online", "system": "ResitSync MY Prototype v1.0.0", "database": mode}
+    return {"status": "online", "system": "ResitSync MY Engine v1.0.0", "database": mode}
 
 @app.post("/api/invoices/upload-csv")
 async def upload_invoices_csv(file: UploadFile = File(...)) -> Dict[str, Any]:
