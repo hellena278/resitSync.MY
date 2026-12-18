@@ -247,7 +247,7 @@ export default function App() {
               ResitSync MY
             </h1>
             <p className="text-xs text-slate-500">
-              LHDN MyInvois Pre-Flight Validator & WhatsApp Receipt Reconciler
+              MyInvois-related CSV Checks & Receipt Reconciliation Prototype
             </p>
           </div>
 
@@ -315,7 +315,7 @@ export default function App() {
                 : "bg-white text-slate-600 hover:bg-slate-100"
             }`}
           >
-            1. LHDN MyInvois CSV Validator
+            1. Invoice CSV Checks
           </button>
 
           <button
