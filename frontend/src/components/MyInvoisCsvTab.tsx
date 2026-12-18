@@ -64,7 +64,7 @@ export const MyInvoisCsvTab: React.FC<Props> = ({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
           <p className="text-xs font-medium uppercase text-slate-500">
-            CSV Validation Pass Rate
+            LHDN Readiness Score
           </p>
           <p className="mt-1 text-2xl font-bold text-slate-900">
             {report.readiness_score.toFixed(1)}%
@@ -82,7 +82,7 @@ export const MyInvoisCsvTab: React.FC<Props> = ({
 
         <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
           <p className="text-xs font-medium uppercase text-emerald-700">
-            Valid Rows
+            Passed (Saved to DB)
           </p>
           <p className="mt-1 text-2xl font-bold text-emerald-700">
             {report.valid_count}
@@ -91,7 +91,7 @@ export const MyInvoisCsvTab: React.FC<Props> = ({
 
         <div className="rounded-xl border border-rose-200 bg-rose-50/50 p-4">
           <p className="text-xs font-medium uppercase text-rose-700">
-            Flagged Rows
+            Quarantined Errors
           </p>
           <p className="mt-1 text-2xl font-bold text-rose-700">
             {report.error_count}
@@ -103,10 +103,11 @@ export const MyInvoisCsvTab: React.FC<Props> = ({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">
-            MyInvois-related CSV Validation Report
+            LHDN MyInvois Pre-Flight Diagnostic Report
           </h2>
           <p className="text-sm text-slate-500">
-            Edit flagged fields locally, then re-upload the corrected CSV to run validation again.
+            Fix flagged TIN, MSIC, address, or 8% SST errors inline and
+            re-validate.
           </p>
         </div>
 
@@ -241,7 +242,7 @@ export const MyInvoisCsvTab: React.FC<Props> = ({
                   <td className="px-4 py-3">
                     {row.is_valid ? (
                       <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">
-                        Passed Checks
+                        LHDN Ready
                       </span>
                     ) : (
                       <div className="space-y-1.5">
