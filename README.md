@@ -2,108 +2,90 @@
 
 [![ResitSync CI](https://github.com/hellena278/resitSync.MY/actions/workflows/ci.yml/badge.svg)](https://github.com/hellena278/resitSync.MY/actions/workflows/ci.yml)
 
-**A payment-receipt checking prototype for Malaysian SMEs.**
+**A prototype for checking invoice CSVs and matching manually uploaded payment receipts.**
 
-ResitSync.MY is designed to help small businesses reduce manual work when checking customer payment receipts. The intended workflow is to receive receipts through WhatsApp, extract payment details, match them against outstanding invoices, and update invoice payment status when the match is reliable.
+ResitSync.MY is a portfolio/demo project exploring how a small business could reduce manual work when checking customer payment receipts against outstanding invoices.
 
-> **Current stage:** Portfolio/demo prototype. WhatsApp integration is not implemented yet. The current demo uses manual receipt uploads and invoice CSV uploads.
+> **Current status:** Prototype only. Invoice records are uploaded through CSV, and receipt images are uploaded manually through the web app. WhatsApp Business integration is not implemented. This project is not a production accounting, tax-filing, or bank-verification service.
 
 ---
 
-## The problem
+## What the current prototype does
 
-SMEs may receive many bank-transfer screenshots from customers through messaging apps. Staff then have to open each receipt, read the payment details, find the related invoice, and update its status manually.
+1. Accepts invoice records through a CSV upload.
+2. Runs selected field and data checks on the uploaded invoice rows.
+3. Saves valid invoice rows to the configured database.
+4. Accepts a receipt image through a manual upload.
+5. Uses Gemini Vision to extract visible receipt details.
+6. Checks for an already-uploaded image hash and a reused transaction reference.
+7. Compares the extracted receipt amount with unpaid invoice totals.
+8. Marks a single qualifying amount match as `PAID`; otherwise, the receipt can be placed in `NEEDS_REVIEW`.
 
-ResitSync.MY aims to simplify that process:
+**Important limitations:** The automatic matching logic is primarily amount-based (with a small tolerance). A matching amount does not prove that the funds have cleared into the business bank account. A receipt image is not bank confirmation.
 
-- Read payment details from receipt images.
-- Compare receipts with outstanding invoices.
-- Mark a clearly matched invoice as `PAID`.
-- Send uncertain, duplicate, or unmatched receipts for human review.
-- Keep a record of receipt checks and payment-status changes.
+## Current implementation and limitations
 
-## Intended workflow
+| Area | What is currently present | Limitation |
+|---|---|---|
+| Invoice import | Manual CSV upload | No automatic invoice intake from WhatsApp or accounting software |
+| Invoice checks | Selected invoice fields and data checks | Does not certify LHDN/MyInvois compliance or guarantee acceptance |
+| Receipt intake | Manual image upload in the web app | No WhatsApp Business connection |
+| Receipt extraction | Gemini Vision extraction of visible receipt details | Extraction can be incomplete or incorrect |
+| Duplicate checks | SHA-256 image-hash check and transaction-reference check | Does not detect every reused receipt, edited image, or fraudulent payment |
+| Invoice matching | Compares receipt amount against unpaid invoice totals | Matching is primarily amount-based; invoice identity and edge cases need improvement |
+| Payment status | A unique qualifying match can update an invoice to `PAID` | Not equivalent to bank-confirmed settlement |
+| Human review | `NEEDS_REVIEW` status and a review endpoint/UI path are present | Review behavior and reliability still need further testing |
+| Multi-company access | Not implemented as a complete SME account system | Not ready for use by multiple independent businesses |
+
+## Current demo workflow
 
 ```mermaid
 flowchart TD
-    A[Customer sends invoice or payment receipt through WhatsApp] --> B[ResitSync receives the document]
-    B --> C[Extract relevant details]
-    C --> D[Find and compare invoice]
-    D --> E{Is the match reliable and unique?}
-    E -->|Yes| F[Update invoice to PAID]
-    E -->|No / uncertain| G[Send to NEEDS_REVIEW]
-    F --> H[Save result and status history]
-    G --> H
+    A[Upload invoice CSV] --> B[Validate selected fields]
+    B --> C[Save valid invoice rows]
+    D[Manually upload receipt image] --> E[Extract visible receipt details]
+    E --> F[Check duplicate indicators]
+    F --> G[Compare amount with unpaid invoices]
+    G --> H{One qualifying amount match?}
+    H -->|Yes| I[Mark invoice PAID]
+    H -->|No / uncertain| J[Set NEEDS_REVIEW]
 ```
 
-**Important:** A receipt image is evidence submitted by a customer; it does not independently prove that money has reached the SME's bank account. Uncertain cases should be checked by a person or verified against bank records.
+This diagram describes the current prototype flow, not a complete production workflow.
 
-## What works in the current demo
+## Screenshots
 
-| Area | Current implementation | Status |
-|---|---|---|
-| Invoice intake | Upload invoice data using CSV | Implemented |
-| Invoice validation | Checks selected buyer, TIN, MSIC, state, phone and SST fields | Implemented in demo |
-| Receipt intake | Manually upload receipt images through the web app | Implemented |
-| Receipt extraction | Gemini Vision extracts visible receipt details | Implemented in demo |
-| Duplicate detection | SHA-256 image hash and transaction-reference checks | Implemented; consistency needs further testing |
-| Invoice matching | Compares extracted receipt details with outstanding invoices; current matching is primarily amount-based | Implemented; needs improvement |
-| Payment status | Supports automatic matching and manual review flows | Implemented in demo; reliability fixes required |
-| WhatsApp connection | Receive receipts/documents directly from WhatsApp Business | Not implemented |
-| Company accounts | Separate logins and data access for different SMEs | Not implemented |
-
-The invoice validation feature is currently part of the prototype. The main product direction is receipt checking and invoice payment-status updates, not a full LHDN submission or accounting platform.
-
-## Demo
-
-The current demo uses synthetic test data and manual uploads.
-
-### 1. Invoice CSV validation
+### 1. Invoice CSV checks
 
 ![CSV Validation](images/01_csv_quarantine.png)
 
-### 2. Receipt automatically matched
+### 2. Receipt matched
 
 ![Receipt Auto Matched](images/02_receipt_auto_matched.png)
 
-### 3. Receipt sent for review
+### 3. Receipt needs review
 
 ![Receipt Needs Review](images/03_receipt_needs_review.png)
 
-See [UAT_TEST_REPORT.md](UAT_TEST_REPORT.md) for the project's documented test scenarios.
+See [UAT_TEST_REPORT.md](UAT_TEST_REPORT.md) for documented test scenarios. The report describes the tests that were run; it should not be interpreted as proof of production readiness.
 
-## How the current prototype works
+## Planned improvements
 
-1. **Import invoice records:** Upload an invoice CSV. The backend validates selected fields and separates valid rows from rows that need correction.
-2. **Upload a receipt:** A user manually uploads a receipt image through the web interface.
-3. **Check for duplicates:** The backend checks the uploaded image hash and transaction reference.
-4. **Extract receipt details:** Gemini Vision reads visible information such as amount, date, bank and transaction reference.
-5. **Compare with invoices:** The reconciler checks the extracted information against outstanding invoices. The current matching logic is primarily amount-based.
-6. **Update or review:** A qualifying match can be marked `PAID`; uncertain or unmatched cases are sent to `NEEDS_REVIEW` for a human decision.
+These are future development goals, not features that should be assumed to work today.
 
-The current implementation is a prototype. Do not treat an automatic match as bank-confirmed settlement.
-
-## Upgrade roadmap
-
-The next development steps are intentionally limited to the SME receipt-checking workflow.
-
-| Phase | Focus | Outcome |
+| Priority | Improvement | Intended result |
 |---|---|---|
-| 1 | Fix reconciliation reliability | Prevent inconsistent payment updates, duplicate settlement and audit-record failures |
-| 2 | Improve receipt-to-invoice matching | Use invoice identity and multiple available receipt fields; handle partial, overpaid and ambiguous cases safely |
-| 3 | Add WhatsApp Business intake | Receive messages and supported invoice/receipt attachments |
-| 4 | Complete the review and status workflow | Make PAID, UNPAID and NEEDS_REVIEW outcomes clear and traceable |
-| 5 | Prepare a controlled SME pilot | Add basic authentication, company data separation, secure file handling, backups and operational checks |
-
-### Deliberately out of scope
-
-ResitSync.MY is not intended to become a full accounting package, ERP, inventory system, payroll platform, tax-filing product, or financial analytics dashboard. Direct bank verification and live LHDN/MyInvois submission are not part of the current prototype.
+| 1 | Improve reconciliation correctness | Safer invoice updates and more reliable duplicate handling |
+| 2 | Improve receipt-to-invoice matching | Use invoice identity and multiple receipt fields, not amount alone |
+| 3 | Strengthen review handling | Make uncertain cases easier to inspect and resolve |
+| 4 | Add WhatsApp Business intake | Receive supported receipts through WhatsApp |
+| 5 | Prepare for a controlled SME pilot | Add authentication, company-level data separation, secure file handling, backups and operational checks |
 
 ## Technology
 
 - **Backend:** Python, FastAPI
 - **Frontend:** React, TypeScript, Vite
-- **Database:** Supabase / PostgreSQL, with an in-memory development adapter
+- **Database:** Supabase / PostgreSQL, with an in-memory development fallback
 - **Receipt extraction:** Google Gemini Vision
 - **Testing and automation:** Pytest, GitHub Actions
 
@@ -128,7 +110,7 @@ pip install -r requirements.txt
 cp backend/.env.example backend/.env
 ```
 
-Add the required values to `backend/.env`, including the Gemini API key and Supabase settings if using the Supabase database.
+Add the required values to `backend/.env`, including the Gemini API key and Supabase settings if you are using Supabase.
 
 ### 4. Start the backend
 
@@ -146,8 +128,6 @@ npm install
 npm run dev
 ```
 
-Follow any additional setup instructions in the repository if your local environment requires them.
-
 ## Testing
 
 Run the backend test suite with:
@@ -156,24 +136,19 @@ Run the backend test suite with:
 APP_ENV=development python -m pytest -v
 ```
 
-GitHub Actions runs the repository's CI workflow on pushes. Refer to the workflow and the test report for the current checks; test counts and documented results should be kept consistent as the suite changes.
-
-## Current limitations
-
-- WhatsApp Business integration is not available yet; receipts are uploaded manually in the current demo.
-- Invoice records are currently imported through CSV rather than automatically ingested from WhatsApp documents.
-- Receipt matching is primarily amount-based and needs stronger invoice identification and edge-case handling.
-- A receipt image does not confirm that funds have cleared into the SME's bank account.
-- The prototype does not yet provide complete authentication and company-level data isolation for multiple SMEs.
-- The project has not been validated as a production service with live SME financial data.
+GitHub Actions runs the repository's configured CI workflow on pushes. Refer to the workflow and the test report for the exact checks currently included.
 
 ## Project structure
 
 - `backend/` — FastAPI application, invoice validation, receipt extraction, reconciliation and database schema.
-- `frontend/` — React and TypeScript user interface for invoice upload and receipt review.
+- `frontend/` — React and TypeScript interface for invoice CSV upload and receipt review.
 - `.github/workflows/` — GitHub Actions CI workflow.
 - `images/` — Screenshots used in this README.
 - `UAT_TEST_REPORT.md` — Documented testing and quality-check report.
+
+## Scope
+
+ResitSync.MY is a prototype focused on invoice CSV checks and receipt-to-invoice matching. It is not a full accounting package, ERP, inventory system, payroll platform, tax-filing product, or financial analytics dashboard. Live LHDN/MyInvois submission, direct bank verification, and WhatsApp Business integration are not implemented.
 
 ## License
 
