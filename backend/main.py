@@ -40,6 +40,10 @@ def root():
     mode = "supabase_live" if hasattr(db, "table") else "in_memory_fallback"
     return {"status": "online", "system": "ResitSync MY Engine v1.0.0", "database": mode}
 
+@app.get("/api/health")
+def health_check():
+    return {"status": "API is online"}
+
 @app.post("/api/invoices/upload-csv")
 async def upload_invoices_csv(file: UploadFile = File(...)) -> Dict[str, Any]:
     if not file.filename or not file.filename.endswith(".csv"):
