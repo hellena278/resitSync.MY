@@ -1,2 +1,19 @@
+[project]
+name = "resitsync-backend"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "python-dotenv",
+    "python-multipart",
+    "pandas",
+    "pillow",
+    "google-genai",
+    "supabase",
+    "httpx"
+]
+
 [tool.vercel]
 entrypoint = "backend.main:app"
